@@ -1,0 +1,230 @@
+{
+    "outreach": {
+        "Casual 1": {
+            "en": "Hey, just saw your business online. Quick question — are you the owner?",
+            "hi_en": "Hey, maine aapka business online dekha. Ek quick question — kya aap owner ho?",
+            "hi": "नमस्ते, मैंने आपका बिज़नेस ऑनलाइन देखा। एक छोटा सा सवाल — क्या आप इसके मालिक हैं?",
+            "count": 3
+        },
+        "Casual 2": {
+            "en": "Hi, sorry to bother you, but I was looking at your website and had a quick thought.",
+            "hi_en": "Hi, disturb ke liye sorry, bas aapki website dekh raha tha toh ek thought aaya.",
+            "hi": "नमस्ते, परेशान करने के लिए माफ़ी चाहता हूँ, बस आपकी वेबसाइट देख रहा था तो एक विचार आया।",
+            "count": 2
+        },
+        "Casual 3": {
+            "en": "Hey 👋 hope you're having a good day. Quick one — are you taking new clients right now?",
+            "hi_en": "Hey 👋 hope aapka din achha ja raha hai. Kya aap abhi naye clients le rahe ho?",
+            "hi": "नमस्ते 👋 उम्मीद है आपका दिन अच्छा जा रहा होगा। क्या आप अभी नए क्लाइंट्स ले रहे हैं?",
+            "count": 3
+        },
+        "Direct 1": {
+            "en": "Hey, are you currently looking to grow your online leads?",
+            "hi_en": "Hey, kya aap abhi online leads grow karna chahte ho?",
+            "hi": "नमस्ते, क्या आप अभी अपने ऑनलाइन लीड्स बढ़ाना चाहते हैं?",
+            "count": 0
+        },
+        "Direct 2": {
+            "en": "Hi, are you open to getting more customers through your website?",
+            "hi_en": "Hi, kya aap website se zyada customers lana chahte ho?",
+            "hi": "नमस्ते, क्या आप अपनी वेबसाइट से और ग्राहक पाना चाहते हैं?",
+            "count": 4
+        },
+        "Direct 3": {
+            "en": "Hey, quick — do you need more leads right now?",
+            "hi_en": "Hey, quick — kya aapko abhi aur leads chahiye?",
+            "hi": "नमस्ते, क्या आपको अभी और लीड्स की ज़रूरत है?",
+            "count": 2
+        },
+        "Direct 4": {
+            "en": "Hi, would you like to see how we can double your website conversions?",
+            "hi_en": "Hi, kya aap dekhna chahenge ki hum aapki website conversions kaise double kar sakte hai?",
+            "hi": "नमस्ते, क्या आप देखना चाहेंगे कि हम आपकी वेबसाइट के कन्वर्शन कैसे दोगुने कर सकते हैं?",
+            "count": 0
+        },
+        "Direct 5": {
+            "en": "Hey, I help businesses get consistent high-quality leads. Interested?",
+            "hi_en": "Hey, main businesses ki high-quality leads lane me help karta hoon. Interested?",
+            "hi": "नमस्ते, मैं बिज़नेस को हाई-क्वालिटी लीड्स दिलाने में मदद करता हूँ। क्या आप इसमें रुचि रखते हैं?",
+            "count": 0
+        },
+        "Tease 1": {
+            "en": "Hey 👋 I noticed something on your website — want me to share?",
+            "hi_en": "Hey 👋 maine aapki website pe ek cheez notice ki — share karu?",
+            "hi": "नमस्ते 👋 मैंने आपकी वेबसाइट पर कुछ नोटिस किया — बताऊँ?",
+            "count": 0
+        },
+        "Tease 2": {
+            "en": "Hi, I found a small gap that could bring more traffic — should I send it?",
+            "hi_en": "Hi, ek chhota sa gap mila jo traffic badha sakta hai — bheju?",
+            "hi": "नमस्ते, मुझे एक छोटा सा gap मिला जो ट्रैफिक बढ़ा सकता है — भेजूं?",
+            "count": 0
+        },
+        "Psyc SEO": {
+            "en": "Hey, I noticed a local competitor is outranking you for [service] — want to see why?",
+            "hi_en": "Hey, maine notice kiya aapka competitor high rank kar raha hai [service] ke liye — batau kyu?",
+            "hi": "नमस्ते, मैंने देखा कि एक प्रतियोगी [service] के लिए आपसे ऊपर रैंक कर रहा है — क्या आप जानना चाहेंगे क्यों?",
+            "count": 0
+        },
+        "Psyc Mobile": {
+            "en": "Hi, I tried loading your site on my phone and it was a bit slow — thought you'd want to know.",
+            "hi_en": "Hi, maine phone pe site check ki thodi slow hai — socha aapko bata du.",
+            "hi": "नमस्ते, मैंने फोन पर आपकी साइट लोड करने की कोशिश की और यह थोड़ी धीमी थी — सोचा आपको बता दूँ।",
+            "count": 0
+        },
+        "Psyc Reviews": {
+            "en": "Hey 👋 saw your Google listing, you have great work but not many reviews — ever tried an automated system?",
+            "hi_en": "Hey 👋 aapka kaam achha hai par Google pe reviews kam hai — kabhi automation try kiya?",
+            "hi": "नमस्ते 👋 आपका काम अच्छा है लेकिन गूगल पर रिव्यू कम हैं — क्या कभी ऑटोमेशन आज़माया?",
+            "count": 0
+        },
+        "Curiosity 1": {
+            "en": "Hey 👋 quick question — is your website actually bringing you customers?",
+            "hi_en": "Hey 👋 ek quick question — kya aapki website se actual customers aa rahe hai?",
+            "hi": "नमस्ते 👋 एक छोटा सा सवाल — क्या आपकी वेबसाइट से ग्राहक आ रहे हैं?",
+            "count": 0
+        },
+        "Curiosity 2": {
+            "en": "Hi, random question — are you getting leads online or mostly referrals?",
+            "hi_en": "Hi, random sa question — online leads aate hai ya mostly referrals pe ho?",
+            "hi": "नमस्ते, एक सवाल — आपको ऑनलाइन लीड्स मिलती हैं या ज़्यादातर रेफरल से?",
+            "count": 0
+        },
+        "Permission 1": {
+            "en": "Hey, can I ask you something quick about your business?",
+            "hi_en": "Hey, kya main aapse ek chhota sa question pooch sakta hoon business ke baare me?",
+            "hi": "नमस्ते, क्या मैं आपसे आपके बिज़नेस के बारे में एक छोटा सा सवाल पूछ सकता हूँ?",
+            "count": 0
+        },
+        "Permission 2": {
+            "en": "Hi, not selling anything — just had a quick question",
+            "hi_en": "Hi, kuch sell nahi kar raha — bas ek quick question tha",
+            "hi": "नमस्ते, मैं कुछ बेच नहीं रहा — बस एक छोटा सा सवाल था",
+            "count": 0
+        },
+        "Problem 1": {
+            "en": "Hey, many businesses lose leads to competitors — is that happening with you too?",
+            "hi_en": "Hey, kaafi businesses apne competitors ko leads lose kar dete hai — aapke saath bhi ho raha hai?",
+            "hi": "नमस्ते, कई बिज़नेस अपने competitors को लीड्स खो देते हैं — क्या आपके साथ भी ऐसा हो रहा है?",
+            "count": 0
+        },
+        "Problem 2": {
+            "en": "Hi, do you feel your website could be bringing more customers than it is right now?",
+            "hi_en": "Hi, kya aapko lagta hai website se aur zyada customers aa sakte hai?",
+            "hi": "नमस्ते, क्या आपको लगता है कि आपकी वेबसाइट से और ज़्यादा ग्राहक आ सकते हैं?",
+            "count": 0
+        },
+        "Follow 1": {
+            "en": "Hey 👋 just checking if you saw my message",
+            "hi_en": "Hey 👋 bas check kar raha tha message dekha kya?",
+            "hi": "नमस्ते 👋 बस पूछना था कि क्या आपने मेरा संदेश देखा?",
+            "count": 3
+        },
+        "Follow 2": {
+            "en": "Hi, no worries if busy — just wanted to follow up",
+            "hi_en": "Hi, busy ho to koi issue nahi — bas follow up kar raha tha",
+            "hi": "नमस्ते, अगर आप व्यस्त हैं तो कोई बात नहीं — बस फॉलो अप कर रहा था",
+            "count": 0
+        },
+        "Follow 3": {
+            "en": "Hey, if this isn’t relevant, just let me know 👍",
+            "hi_en": "Hey, agar relevant nahi hai to bata dena 👍",
+            "hi": "नमस्ते, अगर यह आपके लिए ज़रूरी नहीं है तो बता दें 👍",
+            "count": 0
+        },
+        "message": {
+            "M1": "I build high-performance websites, and I actually just put together a ‘Website Speed & Conversion Checklist’ to help owners👍",
+            "M2": "I build have software that boost you website ranking, without need too much complication",
+            "M3": "If you neeed professional website for you brand",
+            "M4": "I help business to create strong online presence",
+            "M5": "we have 5 years of Experience to Build a website, We can help to achive your goal",
+            "M6": "looking for developer i will help to building your website",
+            "M7H": "Hey, agar relevant nahi hai to bata dena 👍",
+            "M8H": "नमस्ते, अगर यह आपके लिए ज़रूरी नहीं है तो बता दें 👍",
+            "Instagram Comment Message": "Hello, I build & rank the website One Google top positions if you need reply me or dm",
+            "Busines Details": "🌐 https://www.scalexa.in\n📞 +91 99712 76519 ,\n📧 alimam@scalexa.in\nwe help to create lead genration system for your business, website Development, seo, marketing and ads",
+            "count": 0
+        }
+    },
+    "phrases": {
+        " Discovery": {
+            "Best [service]": "Best [service] for small businesses",
+            "Affordable [service]": "Affordable [service] near me",
+            "Top-rated [service]": "Top-rated [service] providers",
+            "How to [service]": "How to [service] quickly",
+            "Reviews of [service]": "Reviews of [service]"
+        },
+        "→ Problem-Solving": {
+            "Struggling with [service]": "Struggling with [service]",
+            "Need help with [service]": "Need help with [service]",
+            "Alternatives to [service]": "Looking for alternatives to [service]",
+            "Anyone using [service]": "Anyone using [service] for my goal?",
+            "Scaling [service]": "Tips for scaling [service]"
+        },
+        "→ Growth": {
+            "Grow my [service]": "How to grow my [service]",
+            "Outreach for [service]": "Best outreach strategies for [service]",
+            "Lead gen for [service]": "Lead generation hacks for [service]",
+            "Scripts for [service]": "Cold calling scripts for [service]",
+            "Automation for [service]": "Automation tools for [service]"
+        },
+        "→ Networking": {
+            "Connect experts in [service]": "Connect with [service] professionals",
+            "Join [service] groups": "Join [service] groups",
+            "Collab in [service]": "Looking for collaboration in [service]",
+            "Working on [service]": "Who else is working on [service]?",
+            "Recs for [service]": "Recommendations for [service] provider"
+        }
+    },
+    "services": {
+        "• Web Dev": [
+            "Website Design & Build",
+            "Digital Experience Engineering",
+            "Frontend & Backend Solutions",
+            "Custom Web Architecture",
+            "Responsive Site Creation"
+        ],
+        "• Software": [
+            "Application Engineering",
+            "Custom Software Solutions",
+            "Product Development Services",
+            "Enterprise Systems Design",
+            "Tech Innovation & Automation"
+        ],
+        "• SEO": [
+            "Search Visibility Enhancement",
+            "Organic Growth Strategy",
+            "Ranking Optimization Services",
+            "Digital Presence Boost",
+            "Content & Keyword Strategy"
+        ],
+        "• Lead Magnet": [
+            "Conversion Assets",
+            "Audience Capture Tools",
+            "Value-Driven Content Offers",
+            "Prospect Engagement Materials",
+            "Growth Funnels"
+        ],
+        "• Lead Gen": [
+            "Demand Creation Services",
+            "Client Acquisition Strategy",
+            "Prospect Outreach Solutions",
+            "Pipeline Growth Programs",
+            "Business Development Campaigns"
+        ],
+        "• Promotion": [
+            "Brand Amplification",
+            "Market Awareness Campaigns",
+            "Strategic Visibility Services",
+            "Growth Marketing Initiatives",
+            "Audience Engagement Programs"
+        ],
+        "• Advertising": [
+            "Paid Media Strategy",
+            "Digital Ad Campaigns",
+            "Performance Marketing",
+            "Targeted Outreach Solutions",
+            "Brand Impact Advertising"
+        ]
+    }
+}
