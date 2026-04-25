@@ -1,4 +1,5 @@
 import time
+from datetime import datetime
 import random
 import threading
 import os
@@ -466,6 +467,7 @@ class FloatingTrigger:
         standard_outreach = {k: v for k, v in outreach_data.items() if k != "message"}
         
         top_groups = [
+            ("📅 Current Date & Time", "__DATETIME__"),
             ("⚡ My Custom Vault", my_custom_vault),
             ("Direct Message Writer", standard_outreach)
         ]
@@ -642,7 +644,10 @@ class FloatingTrigger:
                 canvas.tag_bind(t, "<Leave>", on_lv)
                 
                 tip = Tooltip(canvas, t)
-                tip.msg = final_text
+                if final_text == "__DATETIME__":
+                    tip.msg = "Click to type current: " + datetime.now().strftime("%d %b, %I:%M %p")
+                else:
+                    tip.msg = final_text
                 
                 def on_click_action(e, txt=final_text, l=label, c=canvas):
                     self._ripple(c, e.x, e.y, COLOR_COUNT)
@@ -702,7 +707,13 @@ class FloatingTrigger:
 
     def select_msg(self, text, item_label=None):
         """Final message selection, count increment, and typing trigger."""
-        varied_text = ai_variate(text) if random.random() < 0.5 else text
+        if text == "__DATETIME__":
+            text = datetime.now().strftime("%B %d, %Y %I:%M %p")
+            item_label = None # Skip count update
+            varied_text = text
+        else:
+            varied_text = ai_variate(text) if random.random() < 0.5 else text
+        
         pyperclip.copy(varied_text)
         
         # Increment Count (Search recursively for the category/item name)
