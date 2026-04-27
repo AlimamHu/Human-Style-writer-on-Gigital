@@ -174,6 +174,41 @@ std::wstring s2ws(const std::string& str) {
     return wstrTo;
 }
 
+std::string ws2s(const std::wstring& wstr) {
+    if (wstr.empty()) return "";
+    int size_needed = WideCharToMultiByte(CP_UTF8, 0, &wstr[0], (int)wstr.size(), NULL, 0, NULL, NULL);
+    std::string strTo(size_needed, 0);
+    WideCharToMultiByte(CP_UTF8, 0, &wstr[0], (int)wstr.size(), &strTo[0], size_needed, NULL, NULL);
+    return strTo;
+}
+
+std::wstring GetClipboardText() {
+    if (!OpenClipboard(NULL)) return L"";
+    HANDLE hData = GetClipboardData(CF_UNICODETEXT);
+    if (hData == NULL) {
+        CloseClipboard();
+        return L"";
+    }
+    wchar_t* pszText = static_cast<wchar_t*>(GlobalLock(hData));
+    if (pszText == NULL) {
+        CloseClipboard();
+        return L"";
+    }
+    std::wstring text(pszText);
+    GlobalUnlock(hData);
+    CloseClipboard();
+    return text;
+}
+
+void AddToHistory(std::string text) {
+    if (text.empty()) return;
+    auto it = std::find(HISTORY.begin(), HISTORY.end(), text);
+    if (it != HISTORY.end()) HISTORY.erase(it);
+    HISTORY.insert(HISTORY.begin(), text);
+    if (HISTORY.size() > 40) HISTORY.erase(HISTORY.end() - 1);
+    SaveHistory();
+}
+
 // ==========================================
 // ⚙️ TYPING ENGINE
 // ==========================================
@@ -202,6 +237,11 @@ void HumanType(std::wstring text) {
     stop_typing = false;
     CURRENT_COLOR = COLOR_ARMED;
     
+    // Wait for current click to be released
+    while (GetAsyncKeyState(VK_LBUTTON) & 0x8000) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    }
+
     while (!(GetAsyncKeyState(VK_LBUTTON) & 0x8000)) {
         if (stop_typing) { is_typing = false; CURRENT_COLOR = COLOR_READY; return; }
         std::this_thread::sleep_for(std::chrono::milliseconds(10));
@@ -357,6 +397,12 @@ void ShowMessageMenu(HWND hwnd) {
     ID_TO_LABEL.clear();
     CURRENT_ID = 1000;
 
+    // Refresh history with current clipboard if unique
+    std::wstring clip = GetClipboardText();
+    if (!clip.empty()) {
+        AddToHistory(ws2s(clip));
+    }
+
     // Use SetMenuInfo to make the menu window background dark (reduces flash and system border impact)
     MENUINFO mi = { sizeof(mi) };
     mi.fMask = MIM_BACKGROUND | MIM_APPLYTOSUBMENUS;
@@ -426,12 +472,7 @@ void ShowMessageMenu(HWND hwnd) {
             if (d(e) < 0.5) text = AiVariate(text);
         }
 
-        auto it = std::find(HISTORY.begin(), HISTORY.end(), text);
-        if (it != HISTORY.end()) HISTORY.erase(it);
-        HISTORY.insert(HISTORY.begin(), text);
-        if (HISTORY.size() > 40) HISTORY.erase(HISTORY.end() - 1);
-        SaveHistory();
-
+        AddToHistory(text);
         std::thread(HumanType, s2ws(text)).detach();
     }
     DestroyMenu(hMenu);
@@ -441,7 +482,15 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_CREATE:
             SetTimer(hwnd, 1, 100, NULL);
+            AddClipboardFormatListener(hwnd);
             return 0;
+        case WM_CLIPBOARDUPDATE: {
+            std::wstring clip = GetClipboardText();
+            if (!clip.empty()) {
+                AddToHistory(ws2s(clip));
+            }
+            return 0;
+        }
         case WM_TIMER:
             UpdateLayered(hwnd);
             return 0;
@@ -502,11 +551,33 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
             }
             return FALSE;
         }
-        case WM_MOUSEMOVE:
+        case WM_MOUSEMOVE: {
+            TRACKMOUSEEVENT tme;
+            tme.cbSize = sizeof(TRACKMOUSEEVENT);
+            tme.dwFlags = TME_HOVER;
+            tme.hwndTrack = hwnd;
+            tme.dwHoverTime = 200; 
+            TrackMouseEvent(&tme);
             return 0;
-        case WM_LBUTTONDOWN:
+        }
+        case WM_MOUSEHOVER: {
             if (!is_typing) {
                 ShowMessageMenu(hwnd);
+            }
+            return 0;
+        }
+        case WM_LBUTTONDOWN:
+            if (!is_typing) {
+                std::wstring clip = GetClipboardText();
+                if (!clip.empty()) {
+                    std::string text = ws2s(clip);
+                    static std::default_random_engine e(static_cast<unsigned>(time(0)));
+                    std::uniform_real_distribution<> d(0, 1);
+                    if (d(e) < 0.5) text = AiVariate(text);
+                    
+                    AddToHistory(text);
+                    std::thread(HumanType, s2ws(text)).detach();
+                }
             }
             return 0;
         case WM_RBUTTONDOWN:
@@ -514,12 +585,13 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
             return 0;
         case WM_HOTKEY:
             if (wParam == 1) { // CTRL+ALT+H
-                SendMessage(hwnd, WM_LBUTTONDOWN, 0, 0);
+                ShowMessageMenu(hwnd);
             } else if (wParam == 2) { // ESC
                 stop_typing = true;
             }
             return 0;
         case WM_DESTROY:
+            RemoveClipboardFormatListener(hwnd);
             PostQuitMessage(0);
             return 0;
     }
