@@ -35,6 +35,7 @@ json THEMES;
 int SELECTED_THEME_ID = 4; // Set Theme 4 as default
 bool is_typing = false;
 bool stop_typing = false;
+int TYPING_SPEED_MULT = 1; // 1x, 2x, 5x
 
 // Theme properties
 Color COLOR_BG(255, 28, 28, 28);
@@ -299,7 +300,7 @@ void HumanType(std::wstring text) {
         else if (ch == L' ') delay += 0.05 + (dis(gen) * 0.07);
         else if (ch == L'\n') delay += 0.5 + (dis(gen) * 0.7);
         
-        std::this_thread::sleep_for(std::chrono::milliseconds((int)(delay * 1000)));
+        std::this_thread::sleep_for(std::chrono::milliseconds((int)(delay * 1000 / TYPING_SPEED_MULT)));
     }
 
     is_typing = false;
@@ -397,18 +398,19 @@ void ShowMessageMenu(HWND hwnd) {
     ID_TO_LABEL.clear();
     CURRENT_ID = 1000;
 
-    // Refresh history with current clipboard if unique
-    std::wstring clip = GetClipboardText();
-    if (!clip.empty()) {
-        AddToHistory(ws2s(clip));
-    }
+    const int ID_POWER_OFF = 10;
+    const int ID_SPEED_TOGGLE = 11;
+    const int ID_LIVE_RESET = 12;
+    const int ID_DATETIME = 13;
 
-    // Use SetMenuInfo to make the menu window background dark (reduces flash and system border impact)
+    // Use SetMenuInfo to make the menu window background dark
     MENUINFO mi = { sizeof(mi) };
     mi.fMask = MIM_BACKGROUND | MIM_APPLYTOSUBMENUS;
     mi.hbrBack = CreateSolidBrush(RGB(48, 48, 48));
     SetMenuInfo(hMenu, &mi);
 
+    // --- TOP PART ---
+    // 1. RECENT
     if (!HISTORY.empty()) {
         HMENU hRecent = CreatePopupMenu();
         SetMenuInfo(hRecent, &mi);
@@ -421,31 +423,51 @@ void ShowMessageMenu(HWND hwnd) {
         }
         AppendMenu(hMenu, MF_OWNERDRAW | MF_POPUP, (UINT_PTR)hRecent, (LPCWSTR)(UINT_PTR)hRecent);
         ID_TO_LABEL[(uintptr_t)hRecent] = L"🕒 RECENT";
-        
-        AppendMenu(hMenu, MF_OWNERDRAW, 0, (LPCWSTR)0);
-        ID_TO_LABEL[0] = L"---";
     }
 
-    AppendMenu(hMenu, MF_OWNERDRAW, CURRENT_ID, (LPCWSTR)CURRENT_ID);
-    ID_TO_LABEL[CURRENT_ID] = L"📅 Current Date & Time";
-    ID_TO_MSG[CURRENT_ID++] = "__DATETIME__";
+    // 2. CUSTOM VAULTS
+    if (MESSAGES.contains("outreach") && MESSAGES["outreach"].contains("message")) {
+        HMENU hVault = CreatePopupMenu();
+        SetMenuInfo(hVault, &mi);
+        BuildMenuRecursive(hVault, MESSAGES["outreach"]["message"]);
+        AppendMenu(hMenu, MF_OWNERDRAW | MF_POPUP, (UINT_PTR)hVault, (LPCWSTR)(UINT_PTR)hVault);
+        ID_TO_LABEL[(uintptr_t)hVault] = L"⚡ CUSTOM VAULTS";
+    }
 
+    // 3. LIVE RESET
+    AppendMenu(hMenu, MF_OWNERDRAW, ID_LIVE_RESET, (LPCWSTR)ID_LIVE_RESET);
+    ID_TO_LABEL[ID_LIVE_RESET] = L"🔄 LIVE RESET";
+
+    AppendMenu(hMenu, MF_OWNERDRAW, 0, (LPCWSTR)0);
+    ID_TO_LABEL[0] = L"---";
+
+    // --- MIDDLE PART ---
     if (MESSAGES.contains("outreach")) {
-        if (MESSAGES["outreach"].contains("message")) {
-            HMENU hVault = CreatePopupMenu();
-            SetMenuInfo(hVault, &mi);
-            BuildMenuRecursive(hVault, MESSAGES["outreach"]["message"]);
-            AppendMenu(hMenu, MF_OWNERDRAW | MF_POPUP, (UINT_PTR)hVault, (LPCWSTR)(UINT_PTR)hVault);
-            ID_TO_LABEL[(uintptr_t)hVault] = L"⚡ My Custom Vault";
-        }
         json outreach_no_msg = MESSAGES["outreach"];
         outreach_no_msg.erase("message");
         BuildMenuRecursive(hMenu, outreach_no_msg);
     }
-
     if (MESSAGES.contains("phrases")) {
         BuildMenuRecursive(hMenu, MESSAGES["phrases"]);
     }
+
+    AppendMenu(hMenu, MF_OWNERDRAW, 0, (LPCWSTR)0);
+    ID_TO_LABEL[0] = L"---";
+
+    // --- BOTTOM PART ---
+    // Power Off
+    AppendMenu(hMenu, MF_OWNERDRAW, ID_POWER_OFF, (LPCWSTR)ID_POWER_OFF);
+    ID_TO_LABEL[ID_POWER_OFF] = L"🔴 Power Off";
+
+    // Speed Toggle
+    std::wstring speed_label = L"⚡ Speed: " + std::to_wstring(TYPING_SPEED_MULT) + L"x";
+    AppendMenu(hMenu, MF_OWNERDRAW, ID_SPEED_TOGGLE, (LPCWSTR)ID_SPEED_TOGGLE);
+    ID_TO_LABEL[ID_SPEED_TOGGLE] = speed_label;
+
+    // Date & Time (Icons)
+    AppendMenu(hMenu, MF_OWNERDRAW, ID_DATETIME, (LPCWSTR)ID_DATETIME);
+    ID_TO_LABEL[ID_DATETIME] = L"🕒📅";
+    ID_TO_MSG[ID_DATETIME] = "__DATETIME__";
 
     RECT rect;
     GetWindowRect(hwnd, &rect);
@@ -455,10 +477,21 @@ void ShowMessageMenu(HWND hwnd) {
 
     int sel = TrackPopupMenu(hMenu, TPM_RETURNCMD | TPM_BOTTOMALIGN | TPM_CENTERALIGN, x, y, 0, hwnd, NULL);
     
-    DeleteObject(mi.hbrBack); // Clean up brush
+    DeleteObject(mi.hbrBack);
     
-    if (sel >= 1000 && ID_TO_MSG.count(sel)) {
-        std::string text = ID_TO_MSG[sel];
+    if (sel == ID_POWER_OFF) {
+        PostQuitMessage(0);
+    } else if (sel == ID_SPEED_TOGGLE) {
+        if (TYPING_SPEED_MULT == 1) TYPING_SPEED_MULT = 2;
+        else if (TYPING_SPEED_MULT == 2) TYPING_SPEED_MULT = 5;
+        else TYPING_SPEED_MULT = 1;
+    } else if (sel == ID_LIVE_RESET) {
+        LoadConfigs();
+    } else if (sel == ID_DATETIME || (sel >= 1000 && ID_TO_MSG.count(sel))) {
+        std::string text = "";
+        if (sel == ID_DATETIME) text = "__DATETIME__";
+        else text = ID_TO_MSG[sel];
+
         if (text == "__DATETIME__") {
             auto now = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
             char buf[100];
